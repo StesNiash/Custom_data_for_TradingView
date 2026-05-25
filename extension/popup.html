@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Data Inserter</h1>
+    </header>
+
+    <div class="section">
+      <label class="label" for="indicatorName">Indicator name</label>
+      <input type="text" id="indicatorName" class="input" value="Custom Data Stream">
+    </div>
+
+    <div class="section">
+      <label class="label" for="dataInput">Data values</label>
+      <textarea id="dataInput" class="textarea" placeholder="1, 2, 3, 4, 5 ...">1, 2, 3, 4, 5, 6, 7, 8, 9, 10</textarea>
+      <div class="hint">Comma, space, or newline separated</div>
+    </div>
+
+    <div class="actions">
+      <button id="applyBtn" class="btn btn-primary">Apply to Chart</button>
+    </div>
+
+    <div class="quick-fill">
+      <span class="label-sm">Quick fill:</span>
+      <button class="btn btn-sm" data-count="10">10</button>
+      <button class="btn btn-sm" data-count="20">20</button>
+      <button class="btn btn-sm" data-count="50">50</button>
+      <button class="btn btn-sm" data-count="100">100</button>
+    </div>
+
+    <div id="status" class="status hidden"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

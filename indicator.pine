@@ -1,0 +1,53 @@
+//@version=5
+indicator("Custom Data Stream", overlay=true, max_bars_back=5000, max_labels_count=5000)
+
+// ═══════════════════════════════════════════════════
+//  Custom Data Stream
+//  Получает данные через текстовое поле настроек
+//  и отображает их на графике
+// ═══════════════════════════════════════════════════
+
+dataInput  = input.string("", "Values (comma-separated)")
+barOffset  = input.int(0, "Bar Offset", -9999, 9999, "Alignment")
+
+plotStyle  = input.string("line", "Plot Style", options=["line", "histogram", "columns", "circles", "cross"])
+plotColor  = input.color(#2962FF, "Color")
+plotWidth  = input.int(1, "Width", 1, 4)
+showLabels = input.bool(false, "Show Labels")
+labelColor = input.color(#787B86, "Label Color")
+
+var float[] values = array.new<float>(0)
+var bool parsed = false
+
+if not parsed and dataInput != ""
+    parts = str.split(dataInput, ",")
+    size  = array.size(parts)
+    for i = 0 to size - 1
+        trimmed = str.trim(array.get(parts, i))
+        num     = str.tonumber(trimmed)
+        if not na(num)
+            array.push(values, num)
+    parsed := true
+
+dataLen = array.size(values)
+idx     = bar_index + barOffset
+val     = idx >= 0 and idx < dataLen ? array.get(values, idx) : na
+
+s = switch plotStyle
+    "histogram" => plot.style_histogram
+    "columns"   => plot.style_columns
+    "circles"   => plot.style_circles
+    "cross"     => plot.style_cross
+    => plot.style_line
+
+plot(val, "Custom Data", plotColor, plotWidth, s, trackprice=true, display=display.all)
+
+if showLabels and not na(val)
+    label.new(
+         bar_index, val,
+         str.tostring(val),
+         style=label.style_label_none,
+         textcolor=labelColor,
+         size=size.small,
+         textalign=text.align_center
+    )
